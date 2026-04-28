@@ -1,0 +1,144 @@
+/* src/App.css */
+:root {
+  --sidebar-width: 260px;
+  --bg: #f3f4f6;
+  --white: #ffffff;
+  --primary: #1e293b;
+  --accent: #10b981; /* Success Green */
+  --warning: #f59e0b; /* Pending Orange */
+}
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+/* Sidebar Styling */
+/* --- Sidebar Styling --- */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--primary);
+  color: white;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.sidebar-header p {
+  margin: 5px 0 0 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* This forces the links to stack vertically */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem; 
+}
+
+.sidebar a {
+  display: flex; /* Aligns the emoji and text nicely */
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  text-decoration: none;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  transform: translateX(5px); /* Adds a cool little slide effect on hover */
+}
+/* Content Area */
+.content-area {
+  flex: 1;
+  padding: 2rem 3rem;
+}
+
+/* Stats Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.stat-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.stat-card h2 { margin: 0; color: var(--primary); font-size: 1.8rem; }
+.stat-card p { color: #64748b; margin-bottom: 0.5rem; }
+
+/* Table Styling */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 2rem;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+.admin-table th, .admin-table td {
+  padding: 1.2rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-table th { background: #f8fafc; font-weight: 600; color: #475569; }
+
+/* Status Buttons */
+.status-btn {
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-btn.paid { background: #d1fae5; color: #065f46; }
+.status-btn.unpaid { background: #fef3c7; color: #92400e; }
+
+/* Forms */
+.form-panel input, .form-panel select {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: white;
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,114 @@
+/* ============================================================
+   AlgoViz — animations.css
+   Keyframe definitions
+   ============================================================ */
+
+/* Fade & slide up */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Simple fade in */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Floating orb */
+@keyframes float-orb {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.1); }
+}
+
+/* Pulsing badge dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Hero preview bar breathe */
+@keyframes bar-breathe {
+  from { opacity: 0.4; }
+  to   { opacity: 0.9; }
+}
+
+/* Bar pop on sort complete */
+@keyframes bar-pop {
+  0%   { transform: scaleY(1); }
+  40%  { transform: scaleY(1.08); }
+  70%  { transform: scaleY(0.96); }
+  100% { transform: scaleY(1); }
+}
+
+/* Ripple on button click */
+@keyframes ripple {
+  from {
+    opacity: 0.6;
+    transform: scale(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* Stat value update flash */
+@keyframes stat-flash {
+  0%   { color: var(--clr-accent); }
+  100% { color: var(--clr-text); }
+}
+
+/* Overlay entrance */
+@keyframes overlay-enter {
+  0%   { opacity: 0; transform: scale(0.9); }
+  60%  { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Slide down for new array */
+@keyframes bar-drop {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Glow pulse on active algo button */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.25), inset 0 0 20px rgba(99, 102, 241, 0.05); }
+  50%       { box-shadow: 0 0 35px rgba(99, 102, 241, 0.45), inset 0 0 25px rgba(99, 102, 241, 0.1); }
+}
+.algo-btn.active {
+  animation: glow-pulse 2.5s ease infinite;
+}
+
+/* Sorted bars wave */
+.bar.bar--sorted {
+  animation: bar-pop 0.3s ease;
+}
+
+/* Stat flash */
+.stat-val.flashing {
+  animation: stat-flash 0.3s ease;
+}
+
+/* Overlay content entrance */
+.overlay-content {
+  animation: overlay-enter 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}

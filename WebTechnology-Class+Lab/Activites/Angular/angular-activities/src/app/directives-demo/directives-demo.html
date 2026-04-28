@@ -1,0 +1,23 @@
+<div>
+  <h3>Directives Activity</h3>
+
+  <button (click)="toggleVisibility()">Toggle Visibility</button>
+  <div *ngIf="showDiv" class="box">This div uses *ngIf to show/hide.</div>
+
+  <div class="box">
+    <h4>Frameworks (*ngFor):</h4>
+    <ul>
+      <li *ngFor="let item of items">{{ item }}</li>
+    </ul>
+  </div>
+
+  <div class="box" [ngClass]="isHighlighted ? 'highlight' : 'normal'">
+    This div uses [ngClass]. 
+    <button (click)="toggleHighlight()">Toggle Class</button>
+  </div>
+
+  <div class="box" [ngStyle]="{'background-color': dynamicColor}">
+    This div uses [ngStyle].
+    <input type="text" [(ngModel)]="dynamicColor" placeholder="Type a color (e.g., pink)">
+  </div>
+</div>

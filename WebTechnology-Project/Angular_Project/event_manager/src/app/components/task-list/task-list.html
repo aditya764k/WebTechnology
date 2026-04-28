@@ -1,0 +1,37 @@
+<div class="task-list-container">
+  <div *ngIf="tasks.length === 0" class="empty-state">
+    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+    <p>No tasks found. Time to relax or add a new one!</p>
+  </div>
+
+  <div class="task-grid">
+    <div *ngFor="let task of tasks" class="task-card" [class.completed]="task.completed">
+      <div class="task-content">
+        <h3 class="task-title" [style.textDecoration]="task.completed ? 'line-through' : 'none'">
+          {{task.title}}
+        </h3>
+        <p *ngIf="task.description" class="task-desc" [style.textDecoration]="task.completed ? 'line-through' : 'none'">
+          {{task.description}}
+        </p>
+      </div>
+      
+      <div class="task-actions">
+        <button 
+          class="btn-icon btn-complete" 
+          (click)="taskService.toggleTask(task.id)"
+          [title]="task.completed ? 'Mark as pending' : 'Mark as completed'"
+        >
+          <svg *ngIf="!task.completed" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+          <svg *ngIf="task.completed" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </button>
+        <button 
+          class="btn-icon btn-delete" 
+          (click)="taskService.deleteTask(task.id)"
+          title="Delete task"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

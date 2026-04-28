@@ -1,0 +1,14 @@
+<div>
+  <h3>User List (API Integration)</h3>
+
+  <div *ngIf="isLoading" style="font-weight: bold; color: blue;">
+    Loading users... ⏳
+  </div>
+
+  <ul *ngIf="!isLoading">
+    <li *ngFor="let user of users" style="margin-bottom: 10px;">
+      <strong>{{ user.name }}</strong> <br>
+      <small>{{ user.email }}</small>
+    </li>
+  </ul>
+</div>

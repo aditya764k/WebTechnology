@@ -1,0 +1,29 @@
+# Node.js / JavaScript / Express
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment Variables (CRITICAL)
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Frontend Build Folders (React / Angular)
+dist/
+build/
+.angular/
+.next/
+
+# Python (For your backend services)
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# OS Generated Files
+.DS_Store
+Thumbs.db

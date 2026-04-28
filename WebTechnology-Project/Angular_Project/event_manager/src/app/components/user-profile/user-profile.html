@@ -1,0 +1,12 @@
+<div class="profile-card">
+  <div class="profile-background"></div>
+  <div class="profile-content">
+    <div class="profile-image-wrapper">
+      <img [src]="profileImg" alt="Profile" (click)="changeImage()" title="Click to swap image">
+    </div>
+    <div class="profile-details">
+      <h2>Welcome back, <span>{{ studentName }}</span></h2>
+      <p class="course-badge">{{ course }}</p>
+    </div>
+  </div>
+</div>
